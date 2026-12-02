@@ -1,0 +1,49 @@
+{
+ "app": "cohort",
+ "scenes": [
+  {
+   "do": "card",
+   "title": "Cohort",
+   "lines": [
+    "Theme 4 · Agentic marketing",
+    "Every agent on the campaign team works from the same customer context."
+   ],
+   "say": "Cohort. A campaign team of agents, a strategist, a copywriter, brand QA and an analyst, all working from the same customer context in Meko. This recording runs on the local Meko stand-in, so it is fast and repeatable. The closing card shows the numbers from the live run on hosted Meko with Claude."
+  },
+  {
+   "do": "step",
+   "step": "load",
+   "say": "The CRM and the brand kit load into three governed datapacks."
+  },
+  {
+   "do": "step",
+   "step": "cycle1",
+   "say": "Campaign one launches. The copy agent writes email, SMS and push for each segment, rendered with Jinja templates and checked against channel rules, like SMS length and an unsubscribe link."
+  },
+  {
+   "do": "step",
+   "step": "learn1",
+   "say": "The analyst reads the results and writes learnings to shared memory, with a Bayesian estimate of which variant is best."
+  },
+  {
+   "do": "step",
+   "step": "cycle2",
+   "say": "Campaign two uses those learnings. Traffic is allocated by the probability each variant is best, and every segment gets tailored copy."
+  },
+  {
+   "do": "item",
+   "match": "c2-lapsed",
+   "say": "Here is the lapsed customer segment in campaign two, with the learning it used and the assets it produced."
+  },
+  {
+   "do": "card",
+   "title": "Live run · hosted Meko + Claude Sonnet 5.5",
+   "lines": [
+    "Conversion: 10.6% → 19.9%",
+    "All 4 segments tailored",
+    "Brand QA caught a merge-tag bug live; after the fix, 95 of 95 assets pass (Claude)"
+   ],
+   "say": "Live, conversion rose from ten point six to nineteen point nine percent. Brand checks caught a real bug in the model's subject lines, and after the fix all ninety five assets pass."
+  }
+ ]
+}

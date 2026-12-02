@@ -1,0 +1,20 @@
+# cohort live run: hosted Meko (Standard tier) + claude-sonnet-5-5, started 2026-12-01T00:29:45Z
+meko: cloud
+load {'crm_customers': 1200, 'added_docs': 0, 'already_present': 3, 'customer_memories': 1200}
+cycle1 ok
+learn1 {'learnings': 4, 'customer_learnings': 503}
+cycle2 ok
+Messages sent {'Cycle 1': 1200, 'Cycle 2': 1200}
+Conversion rate {'Cycle 1': 0.106, 'Cycle 2': 0.199}
+Conversions {'Cycle 1': 127, 'Cycle 2': 239}
+Unsubscribes {'Cycle 1': 16, 'Cycle 2': 3}
+Segments with tailored channel/angle {'Cycle 1': 0, 'Cycle 2': 4}
+Customers messaged per their own memory {'Cycle 1': 170, 'Cycle 2': 589}
+Sends on an opted-out channel {'Cycle 1': 0, 'Cycle 2': 0}
+Rendered assets within channel rules {'Cycle 1': '36/48', 'Cycle 2': '35/47'}
+Revenue per cycle is shown per segment in each decision. Conversions come from a hidden response model: agents never see customers' true channel/angle preferences, only campaign results. 
+Campaign learnings 4
+Customer context (governed) 7
+Access denials (governance) 4
+llm: claude-sonnet-5-5 · 16 model calls · 0 fallbacks
+# exit 0 after 3580s

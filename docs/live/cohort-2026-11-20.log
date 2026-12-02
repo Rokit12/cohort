@@ -1,0 +1,14 @@
+meko: cloud
+load {'crm_customers': 1200, 'added_docs': 3, 'already_present': 0}
+cycle1 ok
+learn1 {'learnings': 4}
+cycle2 ok
+Messages sent {'Cycle 1': 1200, 'Cycle 2': 1200}
+Conversion rate {'Cycle 1': 0.094, 'Cycle 2': 0.173}
+Conversions {'Cycle 1': 113, 'Cycle 2': 208}
+Unsubscribes {'Cycle 1': 19, 'Cycle 2': 3}
+Segments with tailored channel/angle {'Cycle 1': 0, 'Cycle 2': 3}
+Revenue per cycle is shown per segment in each decision. Conversions come from a hidden response model: agents never see customers' true channel/angle preferences, only campaign results. 
+Campaign learnings 5
+Customer context (governed) 4
+Access denials (governance) 4

@@ -1,0 +1,79 @@
+1
+00:00:01,145 --> 00:00:01,502
+Cohort.
+
+2
+00:00:01,502 --> 00:00:05,784
+A campaign team of agents, a strategist, a copywriter, brand QA and
+
+3
+00:00:05,784 --> 00:00:09,708
+an analyst, all working from the same customer context in Meko.
+
+4
+00:00:09,708 --> 00:00:14,703
+This recording runs on the local Meko stand-in, so it is fast and repeatable.
+
+5
+00:00:14,703 --> 00:00:17,558
+The closing card shows the numbers from the
+
+6
+00:00:17,558 --> 00:00:20,055
+live run on hosted Meko with Claude.
+
+7
+00:00:20,758 --> 00:00:24,150
+The CRM and the brand kit load into three governed datapacks.
+
+8
+00:00:24,852 --> 00:00:25,909
+Campaign one launches.
+
+9
+00:00:25,909 --> 00:00:30,842
+The copy agent writes email, SMS and push for each segment, rendered with Jinja
+
+10
+00:00:30,842 --> 00:00:35,422
+templates and checked against channel rules, like SMS length and an unsubscribe link.
+
+11
+00:00:36,125 --> 00:00:39,301
+The analyst reads the results and writes learnings to shared
+
+12
+00:00:39,301 --> 00:00:42,477
+memory, with a Bayesian estimate of which variant is best.
+
+13
+00:00:43,180 --> 00:00:45,098
+Campaign two uses those learnings.
+
+14
+00:00:45,098 --> 00:00:48,168
+Traffic is allocated by the probability each variant
+
+15
+00:00:48,168 --> 00:00:51,238
+is best, and every segment gets tailored copy.
+
+16
+00:00:51,942 --> 00:00:54,897
+Here is the lapsed customer segment in campaign two, with
+
+17
+00:00:54,897 --> 00:00:57,558
+the learning it used and the assets it produced.
+
+18
+00:00:58,260 --> 00:01:02,128
+Live, conversion rose from ten point six to nineteen point nine percent.
+
+19
+00:01:02,128 --> 00:01:05,351
+Brand checks caught a real bug in the model's subject
+
+20
+00:01:05,351 --> 00:01:08,574
+lines, and after the fix all ninety five assets pass.
