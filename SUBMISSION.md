@@ -2,7 +2,7 @@
 
 **Theme:** Theme 4 · Agentic marketing
 **One line:** Every agent on the campaign team works from the same governed customer context.
-**Repository:** https://github.com/<your-account>/cohort
+**Repository:** https://github.com/Rokit12/cohort
 **Demo video:** [docs/demo/cohort.mp4](docs/demo/cohort.mp4)
 
 ## Problem
