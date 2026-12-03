@@ -2,6 +2,23 @@
 
 **Theme 4 · Agentic marketing.** A campaign team of six agents over 1,200 synthetic customers (CRM table in SQLite, or YugabyteDB via `DATABASE_URL`) and a brand kit. Two campaign cycles; cycle 2 uses what cycle 1 learned.
 
+## Contents
+
+1. [Overview](#overview)
+2. [Results](#results-offline-local-meko-stand-in)
+3. [Live with Claude on hosted Meko](#live-with-claude-on-hosted-meko)
+4. [Demo video](#demo-video)
+5. [Run](#run)
+6. [Setup](#setup)
+7. [Bayesian learnings and rendered assets](#bayesian-learnings-and-rendered-assets)
+8. [How it's built](#how-its-built)
+9. [Models](#models)
+10. [What running on hosted Meko taught us](#what-running-on-hosted-meko-taught-us)
+11. [Meko plan limits](#meko-plan-limits)
+12. [Notes](#notes)
+
+## Overview
+
 ![Cohort](docs/screenshots/cohort.png)
 
 | Datapack | Holds | Who may read |
@@ -28,10 +45,13 @@ Each agent calls Meko as its own user with only the roles it needs ([docs/ACCESS
 
 Responses come from a hidden model of what each segment prefers; agents only see results. Assets (segments, messages, channel plan) are stored as a campaign-plan artifact with traces.
 
-## Run
-```bash
-uvicorn cohort.server:app --port 8004     # or: python -m cohort.headless
-```
+## Live with Claude on hosted Meko
+
+Nov 29, 2026: hosted Meko (Standard tier) plus `claude-sonnet-5-5`, every model call real (0 fallbacks), [log](docs/live/cohort-live-claude-2026-11-29.log).
+
+Identical campaign results (conversion 10.6% → 20.7%, unsubscribes 16 → 3, 589 customers messaged on their own memory, 0 sends on opted-out channels, 4 denied customer-data reads by the copy agent). The 16 campaign messages are now written by the model from the brand rules, product facts and learnings, and brand QA found no banned words in them. The simulated customers respond to channel and angle, not wording, so better copy doesn't change conversion here.
+
+**Dec 1 rerun with Bayesian allocation and Jinja2 assets** ([log](docs/live/cohort-live-claude-2026-12-01.log)): conversion 10.6% → **19.9%**, unsubscribes 16 → 3, all 4 segments tailored, 589 customers messaged on their own memory, 0 sends on opted-out channels. Brand QA flagged 24 of 95 rendered assets, a real bug the deterministic copy never triggered: the model sometimes put the `{first_name}` merge tag in the *subject*, and the email heading and push templates only filled it in the body. Fixed, with a test; rerun with the real model (local Meko stand-in, [log](docs/live/cohort-claude-local-2026-12-01.log)): **95/95 assets within channel rules**, same conversion.
 
 ## Demo video
 [docs/demo/cohort.mp4](docs/demo/cohort.mp4): narrated, captioned walk-through of every step (captions also in [cohort.srt](docs/demo/cohort.srt)). It is recorded from the dashboard on the local Meko stand-in, so anyone can regenerate it, and ends on the numbers from the live run on hosted Meko with Claude.
@@ -43,6 +63,10 @@ Narration is in `docs/demo/narration.json`. The voice is Piper (`pip install pip
 Shot list for a longer hand-recorded version:
 Governed datapacks → cycle 1 (open a segment: even test split, access denial, brand QA catch) → analyst learnings (sample sizes shown) → cycle 2 (lapsed customers move to SMS with the reason cited) → scoreboard.
 
+## Run
+```bash
+uvicorn cohort.server:app --port 8004     # or: python -m cohort.headless
+```
 
 ## Setup
 
@@ -72,20 +96,6 @@ The Bayesian version gives up 0.8 points against the old rule, the cost of conti
 
 KMeans segmentation was considered and left out: the four tiers come from the CRM and campaigns are planned per tier, so clusters would add segments nothing acts on.
 
-## Live with Claude on hosted Meko
-
-Nov 29, 2026: hosted Meko (Standard tier) plus `claude-sonnet-5-5`, every model call real (0 fallbacks), [log](docs/live/cohort-live-claude-2026-11-29.log).
-
-Identical campaign results (conversion 10.6% → 20.7%, unsubscribes 16 → 3, 589 customers messaged on their own memory, 0 sends on opted-out channels, 4 denied customer-data reads by the copy agent). The 16 campaign messages are now written by the model from the brand rules, product facts and learnings, and brand QA found no banned words in them. The simulated customers respond to channel and angle, not wording, so better copy doesn't change conversion here.
-
-**Dec 1 rerun with Bayesian allocation and Jinja2 assets** ([log](docs/live/cohort-live-claude-2026-12-01.log)): conversion 10.6% → **19.9%**, unsubscribes 16 → 3, all 4 segments tailored, 589 customers messaged on their own memory, 0 sends on opted-out channels. Brand QA flagged 24 of 95 rendered assets, a real bug the deterministic copy never triggered: the model sometimes put the `{first_name}` merge tag in the *subject*, and the email heading and push templates only filled it in the body. Fixed, with a test; rerun with the real model (local Meko stand-in, [log](docs/live/cohort-claude-local-2026-12-01.log)): **95/95 assets within channel rules**, same conversion.
-
-## Models
-
-With `ANTHROPIC_API_KEY` set, agents call Claude (`claude-sonnet-5-5` by default; set `LLM_MODEL` to change it). Here the model writes each campaign message from the brand rules, product facts and last cycle's learnings; it has no customer data. What stays deterministic, so results are auditable and replayable: segmentation, channel and angle choice, the per-customer memory logic, and the brand-QA check that flags banned words in the model's copy.
-
-Without a key, each model call is replaced by deterministic text built from the same retrieved context, and tokens are estimated from the exact prompt. Every run with a key ends with a line like `llm: claude-sonnet-5-5 · 96 model calls · 0 fallbacks`. Any call that failed is counted as a fallback and its error is shown, never hidden. Extended thinking is off for these short, structured turns (`LLM_THINKING=1` turns it on).
-
 ## How it's built
 
 ```
@@ -98,6 +108,12 @@ scripts/       screenshots.py: runs the dashboard and captures docs/screenshots/
 ```
 
 Offline runs use `mekokit`'s local stand-in, which implements Meko's tool names and the response shapes verified on hosted Meko. Live runs use the same code against `https://mcp.mekodata.ai/mcp` (logs in [docs/live](docs/live)).
+
+## Models
+
+With `ANTHROPIC_API_KEY` set, agents call Claude (`claude-sonnet-5-5` by default; set `LLM_MODEL` to change it). Here the model writes each campaign message from the brand rules, product facts and last cycle's learnings; it has no customer data. What stays deterministic, so results are auditable and replayable: segmentation, channel and angle choice, the per-customer memory logic, and the brand-QA check that flags banned words in the model's copy.
+
+Without a key, each model call is replaced by deterministic text built from the same retrieved context, and tokens are estimated from the exact prompt. Every run with a key ends with a line like `llm: claude-sonnet-5-5 · 96 model calls · 0 fallbacks`. Any call that failed is counted as a fallback and its error is shown, never hidden. Extended thinking is off for these short, structured turns (`LLM_THINKING=1` turns it on).
 
 ## What running on hosted Meko taught us
 
