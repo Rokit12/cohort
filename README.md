@@ -2,6 +2,8 @@
 
 **Theme 4 · Agentic marketing.** A campaign team of six agents over 1,200 synthetic customers (CRM table in SQLite, or YugabyteDB via `DATABASE_URL`) and a brand kit. Two campaign cycles; cycle 2 uses what cycle 1 learned.
 
+**Key tools:** **numpy** (Bayesian estimates of each variant's chance of being best, used to allocate traffic) · **Jinja2** (renders the email, SMS and push messages, checked against channel rules).
+
 ## Contents
 
 1. [Overview](#overview)
