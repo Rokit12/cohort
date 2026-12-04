@@ -1,0 +1,396 @@
+{
+ "rolled_back": {
+  "cohort-brand": 3,
+  "cohort-learnings": 4
+ },
+ "app": "cohort",
+ "meko": "cloud",
+ "model": "claude-sonnet-5-5",
+ "date": "2026-12-04",
+ "probes_before": {
+  "summary": {
+   "keywords": {
+    "n": 8,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr": 1.0
+   },
+   "question": {
+    "n": 8,
+    "hit@1": 0.875,
+    "hit@3": 1.0,
+    "mrr": 0.938
+   }
+  },
+  "probes": {
+   "keywords": [
+    {
+     "q": "banned words brand voice",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a73] [Ridgeline brand voice] ## Banned words and patterns\nNever use: \"cheap\", \"unbeatable\", \"guara"
+    },
+    {
+     "q": "SMS channel rules length opt-out",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a75] [Ridgeline brand voice] ## Channels\nSMS: max 160 characters, include the opt-out \"Reply STOP "
+    },
+    {
+     "q": "sustainability claim certification",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a74] [Ridgeline brand voice] ## Claims\nSustainability claims must name the certification: \"bluesig"
+    },
+    {
+     "q": "waterproof claim rating",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a74] [Ridgeline brand voice] ## Claims\nSustainability claims must name the certification: \"bluesig"
+    },
+    {
+     "q": "tone brand voice",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a72] [Ridgeline brand voice] ## Tone\nConfident, plain-spoken, outdoorsy. We talk like a friend who"
+    },
+    {
+     "q": "Trailhead Pro jacket product facts offer brand voice",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:products.md@1af25d74 \u00a72] [Product sheets] ## Trailhead Pro jacket (launch: cycle 1)\n3-layer shell, 20,000 mm waterp"
+    },
+    {
+     "q": "Winter Layering sale product facts offer brand voice",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:products.md@1af25d74 \u00a73] [Product sheets] ## Winter Layering sale (cycle 2)\nBase layers, fleece and insulated jacke"
+    },
+    {
+     "q": "email subject line length",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a75] [Ridgeline brand voice] ## Channels\nSMS: max 160 characters, include the opt-out \"Reply STOP "
+    }
+   ],
+   "question": [
+    {
+     "q": "Which words are banned in Ridgeline marketing copy?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a73] [Ridgeline brand voice] ## Banned words and patterns\nNever use: \"cheap\", \"unbeatable\", \"guara"
+    },
+    {
+     "q": "How long can an SMS be, and what must it include?",
+     "dp": "cohort-brand",
+     "rank": 2,
+     "top": "[doc:research.md@f77643bb \u00a71] # Customer research summary (synthetic panel, 2026)\n\nOur customers fall into four tiers: n"
+    },
+    {
+     "q": "How must we phrase sustainability claims?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a74] [Ridgeline brand voice] ## Claims\nSustainability claims must name the certification: \"bluesig"
+    },
+    {
+     "q": "What must a waterproof claim state?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a74] [Ridgeline brand voice] ## Claims\nSustainability claims must name the certification: \"bluesig"
+    },
+    {
+     "q": "What tone should Ridgeline copy use?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a72] [Ridgeline brand voice] ## Tone\nConfident, plain-spoken, outdoorsy. We talk like a friend who"
+    },
+    {
+     "q": "What are the product facts for the Trailhead Pro jacket?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:products.md@1af25d74 \u00a72] [Product sheets] ## Trailhead Pro jacket (launch: cycle 1)\n3-layer shell, 20,000 mm waterp"
+    },
+    {
+     "q": "What is the offer in the Winter Layering sale?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:products.md@1af25d74 \u00a73] [Product sheets] ## Winter Layering sale (cycle 2)\nBase layers, fleece and insulated jacke"
+    },
+    {
+     "q": "How long can an email subject line be?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a75] [Ridgeline brand voice] ## Channels\nSMS: max 160 characters, include the opt-out \"Reply STOP "
+    }
+   ]
+  }
+ },
+ "probes_after": {
+  "summary": {
+   "keywords": {
+    "n": 8,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr": 1.0
+   },
+   "question": {
+    "n": 8,
+    "hit@1": 0.875,
+    "hit@3": 1.0,
+    "mrr": 0.938
+   }
+  },
+  "probes": {
+   "keywords": [
+    {
+     "q": "banned words brand voice",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a73] [Ridgeline brand voice] ## Banned words and patterns\nNever use: \"cheap\", \"unbeatable\", \"guara"
+    },
+    {
+     "q": "SMS channel rules length opt-out",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a75] [Ridgeline brand voice] ## Channels\nSMS: max 160 characters, include the opt-out \"Reply STOP "
+    },
+    {
+     "q": "sustainability claim certification",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a74] [Ridgeline brand voice] ## Claims\nSustainability claims must name the certification: \"bluesig"
+    },
+    {
+     "q": "waterproof claim rating",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a74] [Ridgeline brand voice] ## Claims\nSustainability claims must name the certification: \"bluesig"
+    },
+    {
+     "q": "tone brand voice",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a72] [Ridgeline brand voice] ## Tone\nConfident, plain-spoken, outdoorsy. We talk like a friend who"
+    },
+    {
+     "q": "Trailhead Pro jacket product facts offer brand voice",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:products.md@1af25d74 \u00a72] [Product sheets] ## Trailhead Pro jacket (launch: cycle 1)\n3-layer shell, 20,000 mm waterp"
+    },
+    {
+     "q": "Winter Layering sale product facts offer brand voice",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:products.md@1af25d74 \u00a73] [Product sheets] ## Winter Layering sale (cycle 2)\nBase layers, fleece and insulated jacke"
+    },
+    {
+     "q": "email subject line length",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a75] [Ridgeline brand voice] ## Channels\nSMS: max 160 characters, include the opt-out \"Reply STOP "
+    }
+   ],
+   "question": [
+    {
+     "q": "Which words are banned in Ridgeline marketing copy?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a73] [Ridgeline brand voice] ## Banned words and patterns\nNever use: \"cheap\", \"unbeatable\", \"guara"
+    },
+    {
+     "q": "How long can an SMS be, and what must it include?",
+     "dp": "cohort-brand",
+     "rank": 2,
+     "top": "[doc:research.md@f77643bb \u00a71] # Customer research summary (synthetic panel, 2026)\n\nOur customers fall into four tiers: n"
+    },
+    {
+     "q": "How must we phrase sustainability claims?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a74] [Ridgeline brand voice] ## Claims\nSustainability claims must name the certification: \"bluesig"
+    },
+    {
+     "q": "What must a waterproof claim state?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a74] [Ridgeline brand voice] ## Claims\nSustainability claims must name the certification: \"bluesig"
+    },
+    {
+     "q": "What tone should Ridgeline copy use?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a72] [Ridgeline brand voice] ## Tone\nConfident, plain-spoken, outdoorsy. We talk like a friend who"
+    },
+    {
+     "q": "What are the product facts for the Trailhead Pro jacket?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:products.md@1af25d74 \u00a72] [Product sheets] ## Trailhead Pro jacket (launch: cycle 1)\n3-layer shell, 20,000 mm waterp"
+    },
+    {
+     "q": "What is the offer in the Winter Layering sale?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:products.md@1af25d74 \u00a73] [Product sheets] ## Winter Layering sale (cycle 2)\nBase layers, fleece and insulated jacke"
+    },
+    {
+     "q": "How long can an email subject line be?",
+     "dp": "cohort-brand",
+     "rank": 1,
+     "top": "[doc:voice.md@ebe41aa0 \u00a75] [Ridgeline brand voice] ## Channels\nSMS: max 160 characters, include the opt-out \"Reply STOP "
+    }
+   ]
+  }
+ },
+ "loops": [
+  {
+   "datapack": "cohort-brand",
+   "fixes": [
+    {
+     "query": "banned words brand voice",
+     "question": "Which words and patterns are banned under the Ridgeline brand voice guidelines?",
+     "before": "low",
+     "after": "mid",
+     "before_score": null,
+     "after_score": 0.6596,
+     "fixed": false,
+     "verify": {
+      "test_prompt_id": "0b2be858-a679-446f-ac77-6823b0b976da"
+     }
+    },
+    {
+     "query": "Winter Layering sale product facts offer brand voice",
+     "question": "What are the product facts and offer details for the Winter Layering sale, and what brand voice should be used when writing about it?",
+     "before": "low",
+     "after": "high",
+     "before_score": null,
+     "after_score": 0.8175,
+     "fixed": true,
+     "verify": {
+      "test_prompt_id": "0f1767ad-115a-4b90-b60e-fab48892dfce"
+     }
+    },
+    {
+     "query": "Trailhead Pro jacket product facts offer brand voice",
+     "question": "What are the product facts and launch offer for the Trailhead Pro jacket, and what brand voice should be used when writing about it?",
+     "before": "low",
+     "after": "high",
+     "before_score": null,
+     "after_score": 0.7919,
+     "fixed": true,
+     "verify": {
+      "test_prompt_id": "5cc2aba8-bb21-4aad-900f-b128c6036e06"
+     }
+    }
+   ],
+   "tried": 3,
+   "noted": 3,
+   "score_up": 3,
+   "mean_lift": 0.756,
+   "band_up": 3,
+   "fixed": 2
+  },
+  {
+   "datapack": "cohort-learnings",
+   "fixes": [
+    {
+     "query": "BRAND LEARNING banned phrase flagged",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "LEARNING segment vip best channel angle",
+     "question": "What was the best-performing channel and messaging angle for the VIP segment in the Trailhead Pro launch campaign?",
+     "before": "mid",
+     "after": "mid",
+     "before_score": 0.5689,
+     "after_score": 0.5777,
+     "fixed": false,
+     "verify": {
+      "test_prompt_id": "985a08ff-71cb-4d1a-aec3-de7193eeaadf"
+     }
+    },
+    {
+     "query": "LEARNING segment new best channel angle",
+     "question": "Which channel and which message angle performed best for the 'new' customer segment?",
+     "before": "mid",
+     "after": "mid",
+     "before_score": 0.5499,
+     "after_score": 0.5955,
+     "fixed": false,
+     "verify": {
+      "test_prompt_id": "d6e5229f-2d46-44ed-8d7e-da9e27862900"
+     }
+    },
+    {
+     "query": "LEARNING segment lapsed best channel angle",
+     "question": "For the lapsed segment, which channel and which messaging angle performed best in the Trailhead Pro launch campaign?",
+     "before": "mid",
+     "after": "mid",
+     "before_score": 0.5339,
+     "after_score": 0.5434,
+     "fixed": false,
+     "verify": {
+      "test_prompt_id": "6e5beae5-afbb-4f76-85b3-9181772658a4"
+     }
+    },
+    {
+     "query": "LEARNING segment active best channel angle",
+     "question": "For the active customer segment, which marketing channel and message angle performed best in the Trailhead Pro launch campaign?",
+     "before": "mid",
+     "after": "mid",
+     "before_score": 0.5329,
+     "after_score": 0.5419,
+     "fixed": false,
+     "verify": {
+      "test_prompt_id": "994542de-ee97-40e3-8540-a7e2f80b90a2"
+     }
+    },
+    {
+     "query": "campaign learnings what worked channel angle",
+     "before": "mid",
+     "after": "mid",
+     "fixed": false,
+     "why": "no result answers it"
+    }
+   ],
+   "tried": 6,
+   "noted": 4,
+   "score_up": 1,
+   "mean_lift": 0.018,
+   "band_up": 0,
+   "fixed": 0
+  }
+ ],
+ "quality_before": {
+  "cohort-brand": {
+   "pct": 0,
+   "potential_pct": 100,
+   "searches": 36,
+   "high": 0
+  },
+  "cohort-learnings": {
+   "pct": 0,
+   "potential_pct": 100,
+   "searches": 64,
+   "high": 0
+  }
+ },
+ "quality_after": {
+  "cohort-brand": {
+   "pct": 5,
+   "potential_pct": 100,
+   "searches": 64,
+   "high": 3
+  },
+  "cohort-learnings": {
+   "pct": 0,
+   "potential_pct": 100,
+   "searches": 64,
+   "high": 0
+  }
+ }
+}

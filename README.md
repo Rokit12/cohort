@@ -7,17 +7,19 @@
 ## Contents
 
 1. [Overview](#overview)
-2. [Results](#results-offline-local-meko-stand-in)
-3. [Live with Claude on hosted Meko](#live-with-claude-on-hosted-meko)
-4. [Demo video](#demo-video)
-5. [Run](#run)
-6. [Setup](#setup)
-7. [Bayesian learnings and rendered assets](#bayesian-learnings-and-rendered-assets)
-8. [How it's built](#how-its-built)
-9. [Models](#models)
-10. [What running on hosted Meko taught us](#what-running-on-hosted-meko-taught-us)
-11. [Meko plan limits](#meko-plan-limits)
-12. [Notes](#notes)
+2. [Architecture](#architecture)
+3. [Results](#results-offline-local-meko-stand-in)
+4. [Retrieval quality and Meko self-learning](#retrieval-quality-and-meko-self-learning)
+5. [Live with Claude on hosted Meko](#live-with-claude-on-hosted-meko)
+6. [Demo video](#demo-video)
+7. [Run](#run)
+8. [Setup](#setup)
+9. [Bayesian learnings and rendered assets](#bayesian-learnings-and-rendered-assets)
+10. [How it's built](#how-its-built)
+11. [Models](#models)
+12. [What running on hosted Meko taught us](#what-running-on-hosted-meko-taught-us)
+13. [Meko plan limits](#meko-plan-limits)
+14. [Notes](#notes)
 
 ## Overview
 
@@ -33,6 +35,27 @@
 
 Each agent calls Meko as its own user with only the roles it needs ([docs/ACCESS.md](docs/ACCESS.md)); `python -m mekokit.verify_access cohort` passes 21/21 on the local stand-in (not yet verified on hosted Meko, which needs one Meko user per agent). The copy agent is **not** allowed customer data; its attempt to read first names is refused and recorded in the trace, and it uses a `{first_name}` merge tag instead. The analyst writes a learning only when a result is clear at an adequate sample size (otherwise "keep testing"). Brand QA flags a banned word once; the copy agent avoids it afterwards.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  CRM[CRM export] --> CU[(cohort-customers)]
+  BK[Brand kit + products] --> BR[(cohort-brand)]
+  ST[Strategist] -->|context_search| LE[(cohort-learnings)]
+  ST --> CW[Copy agent<br/>Claude + Jinja2 templates]
+  CW -->|brand facts| BR
+  CW -.->|denied| CU
+  CW --> QA[Brand QA<br/>channel rules]
+  QA --> SEND[Email / SMS / push]
+  SEND --> RES[Responses]
+  RES --> AN[Analyst<br/>numpy Beta P best]
+  AN -->|learnings| LE
+  AN -->|per-customer memory| CU
+  SL[Meko self-learning] -.->|weak searches → context notes| LE & BR
+```
+
+Solid arrows are what agents read and write in Meko; dotted ones are traces and the self-learning loop.
+
 ## Results (offline, local Meko stand-in)
 
 | | Cycle 1 | Cycle 2 | Cycle 2, segment-level only |
@@ -46,6 +69,34 @@ Each agent calls Meko as its own user with only the roles it needs ([docs/ACCESS
 503 customers got an individual learned preference after cycle 1. "Segment-level only" is the earlier design (segment learnings, no per-customer memory), run with `build(personal=False)`. An earlier live run of that segment-level design on hosted Meko matched its offline numbers (9.4% → 17.3%). **Live on hosted Meko, per-customer version** (Standard tier, Nov 28, 2026, [log](docs/live/cohort-live-2026-11-28.log)): **identical to offline**. Conversion went from 10.6% to 20.7%, unsubscribes from 16 to 3, and 589 customers in cycle 2 were messaged on their own memory (503 with a learned individual preference). No send went to an opted-out channel, and the copy agent's 4 attempts to read customer data were denied. It took 58 minutes: 1,200 customer memories, about 2,400 updates and four full reads of the customer datapack, written 4 at a time. Two earlier attempts stopped on a `502` and a dropped connection; the client now retries those.
 
 Responses come from a hidden model of what each segment prefers; agents only see results. Assets (segments, messages, channel plan) are stored as a campaign-plan artifact with traces.
+
+## Retrieval quality and Meko self-learning
+
+Every repo ships `mekokit/learning.py`, which uses Meko's self-learning tools on the hosted service. It runs in five steps:
+
+1. `selflearning_query_log` lists the agents' searches that Meko rated low or mid.
+2. For each one, Claude checks whether any stored memory or knowledge document answers it.
+3. If one does, the loop adds a `CONTEXT NOTE` memory that pairs the question with that answer word for word.
+4. `selflearning_verify` asks Meko to replay the original search and say whether its score went up.
+5. Eight held-out probes (`cohort/probes.py`) score retrieval before and after, with hit@1, hit@3 and MRR. If those probes get worse, the loop deletes its own notes.
+
+Run on hosted Meko, 2026-12-04 ([json](docs/live/selflearning-cloud-2026-12-04.json)):
+
+| Probes (held out) | hit@1 | hit@3 | MRR |
+|---|---:|---:|---:|
+| Before · as agents ask today | 100% | 100% | 1.00 |
+| Before · as a plain question | 88% | 100% | 0.94 |
+| After loop · as agents ask today | 100% | 100% | 1.00 |
+| After loop · as a plain question | 88% | 100% | 0.94 |
+
+| Datapack (Meko's replay of real agent searches) | Weak searches | Note added | Score up | Mean score gain | Band up | Reached high |
+|---|---:|---:|---:|---:|---:|---:|
+| cohort-brand | 3 | 3 | 3 | +0.76 | 3 | 2 |
+| cohort-learnings | 6 | 4 | 1 | +0.02 | 0 | 0 |
+
+On brand searches, notes lifted Meko's replay scores by +0.76 on average, and 2 searches reached high. However, the held-out probes got worse with the notes in place, so the loop removed all 7 notes, as it is designed to do. The figures after the loop are therefore the same as before.
+
+Run it yourself: `MEKO_MODE=cloud python -m mekokit.learning cohort`. Use `--seed` for the local stand-in.
 
 ## Live with Claude on hosted Meko
 
