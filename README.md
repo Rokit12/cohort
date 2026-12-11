@@ -4,6 +4,8 @@
 
 **Key tools:** **numpy** (Bayesian estimates of each variant's chance of being best, used to allocate traffic) · **Jinja2** (renders the email, SMS and push messages, checked against channel rules).
 
+**Live demo:** [rokit12.github.io/cohort/](https://rokit12.github.io/cohort/). It's a recorded run on hosted Meko with Claude: click the numbered steps to replay what the agents did, and open any item to see its Meko decision trace. To run it live, follow [Setup](#setup).
+
 ## Contents
 
 1. [Overview](#overview)
@@ -119,6 +121,12 @@ Governed datapacks → cycle 1 (open a segment: even test split, access denial, 
 ## Run
 ```bash
 uvicorn cohort.server:app --port 8004     # or: python -m cohort.headless
+```
+
+To record a run as a static demo page (this is how the live demo was made):
+
+```bash
+MEKO_MODE=cloud python -m mekokit.snapshot cohort load cycle1 learn1 cycle2 --sleep-before cycle2 --out demo-site
 ```
 
 ## Setup
