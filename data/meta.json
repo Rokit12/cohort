@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "slug": "cohort",
+  "name": "Cohort",
+  "theme": "Theme 4 \u00b7 Agentic marketing",
+  "tagline": "every agent on the campaign team works from the same customer context",
+  "steps": [
+   {
+    "id": "load",
+    "label": "Load CRM + brand kit",
+    "sub": "3 governed datapacks"
+   },
+   {
+    "id": "cycle1",
+    "label": "Run campaign 1",
+    "sub": "Trailhead Pro launch"
+   },
+   {
+    "id": "learn1",
+    "label": "Analyst writes learnings",
+    "sub": "results \u2192 shared memory"
+   },
+   {
+    "id": "cycle2",
+    "label": "Run campaign 2",
+    "sub": "Winter sale, uses learnings"
+   }
+  ],
+  "metric_columns": [
+   "Cycle 1",
+   "Cycle 2"
+  ],
+  "llm": "claude-sonnet-5-5",
+  "feed_title": "Campaign decisions"
+ },
+ "steps": [
+  "load",
+  "cycle1",
+  "learn1",
+  "cycle2"
+ ],
+ "frames": 5,
+ "log": [
+  {
+   "step": "load",
+   "seconds": 394.3,
+   "result": {
+    "crm_customers": 1200,
+    "added_docs": 0,
+    "already_present": 3,
+    "customer_memories": 1200
+   }
+  },
+  {
+   "step": "cycle1",
+   "seconds": 1034.1,
+   "result": null
+  },
+  {
+   "step": "learn1",
+   "seconds": 619.8,
+   "result": {
+    "learnings": 4,
+    "customer_learnings": 503
+   }
+  },
+  {
+   "step": "cycle2",
+   "seconds": 1467.5,
+   "result": null
+  }
+ ],
+ "repo": "https://github.com/Rokit12/cohort",
+ "recorded": "2026-12-11",
+ "meko_mode": "cloud",
+ "llm": "claude-sonnet-5-5"
+}
